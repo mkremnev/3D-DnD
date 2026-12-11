@@ -1,3 +1,301 @@
-export default function App() {
-  return <div className="min-h-screen flex items-center justify-center"></div>
+import { useState } from "react"
+
+const Arrow = ({ diagonal = false }: { diagonal?: boolean }) => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 fill-none stroke-current stroke-2">
+    <path d={diagonal ? "M7 17 17 7M8 7h9v9" : "M5 12h14m-5-5 5 5-5 5"} />
+  </svg>
+)
+
+const Rune = ({ children }: { children: React.ReactNode }) => (
+  <span className="rune" aria-hidden="true">
+    {children}
+  </span>
+)
+
+const services = [
+  {
+    number: "01",
+    title: "Печать вашей модели",
+    text: "Загрузите STL — проверим геометрию, подберём опоры и напечатаем в разрешении до 12K.",
+    icon: "⌁",
+  },
+  {
+    number: "02",
+    title: "Создание героя",
+    text: "Соберём уникальную миниатюру по вашему описанию, референсам и листу персонажа.",
+    icon: "✦",
+  },
+  {
+    number: "03",
+    title: "Отряд для кампании",
+    text: "Напечатаем монстров, NPC и героев в едином масштабе — от ваншота до большой саги.",
+    icon: "⚔",
+  },
+  {
+    number: "04",
+    title: "Покраска мастером",
+    text: "От базовой игровой покраски до выставочного уровня с эффектами и оформлением базы.",
+    icon: "◈",
+  },
+]
+
+const products = [
+  { name: "Драконорождённый паладин", type: "Герои", size: "32 мм", price: "2 490 ₽", position: "50% 44%" },
+  { name: "Страж обсидиановых врат", type: "Монстры", size: "54 мм", price: "3 790 ₽", position: "50% 28%" },
+  { name: "Рыцарь северного ордена", type: "Герои", size: "32 мм", price: "2 190 ₽", position: "48% 62%" },
+]
+
+const steps = [
+  ["01", "Выберите путь", "Готовая модель из каталога или ваш собственный STL-файл."],
+  ["02", "Настройте героя", "Масштаб, материал, уровень покраски и оформление базы."],
+  ["03", "Подтвердите заказ", "Покажем цифровой превью и согласуем все детали до печати."],
+  ["04", "Начните приключение", "Бережно упакуем и отправим фигурку в любую точку России."],
+]
+
+const faqs = [
+  ["Какой формат файла нужен?", "Лучше всего STL или OBJ. Если модель требует подготовки, наш мастер исправит геометрию и расставит поддержки перед печатью."],
+  ["Из какого материала вы печатаете?", "Используем ударопрочную фотополимерную смолу с высокой детализацией. Для крупных элементов можем предложить FDM-печать."],
+  ["Сколько занимает изготовление?", "Обычно 5–8 рабочих дней без покраски и 10–18 дней с покраской. Срок зависит от размера и сложности модели."],
+]
+
+function App() {
+  const [filter, setFilter] = useState("Все")
+  const [cart, setCart] = useState(0)
+  const [openFaq, setOpenFaq] = useState(0)
+
+  const filteredProducts = filter === "Все" ? products : products.filter((product) => product.type === filter)
+
+  return (
+    <main className="min-h-screen overflow-hidden bg-[#070908] text-[#f2eee4]">
+      <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#070908]/80 backdrop-blur-xl">
+        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 lg:px-8">
+          <a href="#" className="flex items-center gap-3" aria-label="Кузня миров — на главную">
+            <span className="brand-mark">W</span>
+            <span className="font-display text-sm font-bold tracking-[0.18em]">КУЗНЯ МИРОВ</span>
+          </a>
+          <div className="hidden items-center gap-8 text-xs font-semibold tracking-wide text-white/65 md:flex">
+            <a className="nav-link" href="#services">Услуги</a>
+            <a className="nav-link" href="#catalog">Каталог</a>
+            <a className="nav-link" href="#process">Как это работает</a>
+            <a className="nav-link" href="#about">О мастерской</a>
+          </div>
+          <button onClick={() => document.querySelector("#catalog")?.scrollIntoView({ behavior: "smooth" })} className="cart-button">
+            <span>Корзина</span>
+            <span className="cart-count">{cart}</span>
+          </button>
+        </div>
+      </nav>
+
+      <section className="hero-grid relative min-h-[860px] pt-18 lg:min-h-screen">
+        <div className="hero-glow" />
+        <div className="mx-auto grid min-h-[calc(100vh-72px)] max-w-7xl items-center gap-8 px-5 py-20 lg:grid-cols-[1.08fr_.92fr] lg:px-8">
+          <div className="relative z-10 max-w-3xl">
+            <div className="eyebrow mb-7">
+              <span className="pulse-dot" />
+              Мастерская работает · заказы открыты
+            </div>
+            <h1 className="font-display text-[clamp(3.5rem,7.4vw,7.5rem)] font-black uppercase leading-[.86] tracking-[-.055em]">
+              Ваш герой
+              <span className="title-outline block">обретает форму</span>
+            </h1>
+            <p className="mt-8 max-w-xl text-base leading-7 text-white/58 sm:text-lg">
+              Создаём коллекционные миниатюры для D&D: детальная 3D-печать, персональный дизайн и ручная покраска.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <a href="#catalog" className="button-primary">
+                Выбрать миниатюру <Arrow />
+              </a>
+              <a href="#services" className="button-ghost">
+                Рассчитать свою <Arrow diagonal />
+              </a>
+            </div>
+            <div className="mt-14 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/10 pt-6 text-[11px] uppercase tracking-[.17em] text-white/40">
+              <span>12K разрешение</span>
+              <span>Смола Premium</span>
+              <span>Доставка по РФ</span>
+            </div>
+          </div>
+
+          <div className="hero-art relative mx-auto h-[560px] w-full max-w-[520px] self-end lg:h-[720px]">
+            <div className="arc arc-one" />
+            <div className="arc arc-two" />
+            <span className="floating-rune left-2 top-32">ᚱ</span>
+            <span className="floating-rune right-3 top-48">ᛉ</span>
+            <img
+              src="/assets/dragonborn-paladin.png"
+              alt="Миниатюра драконорождённого паладина"
+              className="absolute inset-0 h-full w-full object-cover object-center [mask-image:linear-gradient(to_bottom,black_78%,transparent_98%)]"
+            />
+            <div className="spec-card">
+              <span>Масштаб</span>
+              <strong>32 мм</strong>
+              <i />
+              <span>Детализация</span>
+              <strong>12K</strong>
+            </div>
+          </div>
+        </div>
+        <div className="marquee" aria-hidden="true">
+          <div>ГЕРОИ <b>✦</b> МОНСТРЫ <b>✦</b> АРТЕФАКТЫ <b>✦</b> ЦЕЛЫЕ МИРЫ <b>✦</b> ГЕРОИ <b>✦</b> МОНСТРЫ</div>
+        </div>
+      </section>
+
+      <section id="services" className="section-shell">
+        <div className="section-heading">
+          <div>
+            <p className="section-kicker">Наши возможности</p>
+            <h2>От идеи до <span>игрового стола</span></h2>
+          </div>
+          <p>Берём на себя весь путь создания миниатюры — от цифрового эскиза до последнего блика на доспехе.</p>
+        </div>
+        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-2 lg:grid-cols-4">
+          {services.map((service) => (
+            <article key={service.number} className="service-card group">
+              <div className="flex items-start justify-between">
+                <Rune>{service.icon}</Rune>
+                <span className="text-xs text-white/25">{service.number}</span>
+              </div>
+              <h3>{service.title}</h3>
+              <p>{service.text}</p>
+              <button className="mt-8 flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-[#e9b949] opacity-70 transition group-hover:opacity-100">
+                Подробнее <Arrow />
+              </button>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="catalog" className="section-shell border-y border-white/8 bg-[#0b0e0c]">
+        <div className="flex flex-wrap items-end justify-between gap-8">
+          <div>
+            <p className="section-kicker">Готовы к приключению</p>
+            <h2 className="section-title">Популярные <span>герои</span></h2>
+          </div>
+          <div className="filter-tabs" role="tablist" aria-label="Фильтр каталога">
+            {["Все", "Герои", "Монстры"].map((item) => (
+              <button key={item} onClick={() => setFilter(item)} className={filter === item ? "active" : ""} role="tab" aria-selected={filter === item}>
+                {item}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {filteredProducts.map((product, index) => (
+            <article className="product-card" key={product.name}>
+              <div className="product-image">
+                <span className="product-tag">{product.type}</span>
+                <span className="product-index">0{index + 1}</span>
+                <img src="/assets/dragonborn-paladin.png" alt={product.name} style={{ objectPosition: product.position }} />
+              </div>
+              <div className="p-5">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="mb-2 text-[10px] uppercase tracking-[.18em] text-white/35">{product.size} · Resin 12K</p>
+                    <h3 className="font-display text-xl font-bold">{product.name}</h3>
+                  </div>
+                  <strong className="whitespace-nowrap text-[#e9b949]">{product.price}</strong>
+                </div>
+                <button onClick={() => setCart((count) => count + 1)} className="add-button">
+                  Добавить в отряд <span>+</span>
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="process" className="section-shell relative">
+        <div className="process-glow" />
+        <div className="section-heading">
+          <div>
+            <p className="section-kicker">Путь создания</p>
+            <h2>Четыре шага <span>до легенды</span></h2>
+          </div>
+          <p>Прозрачный процесс без бросков на удачу. Вы контролируете образ героя на каждом этапе.</p>
+        </div>
+        <div className="relative mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <div className="step-line" />
+          {steps.map(([number, title, text]) => (
+            <div key={number} className="step">
+              <span className="step-number">{number}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="about" className="section-shell pt-0">
+        <div className="quote-panel">
+          <div className="quote-image">
+            <img src="/assets/dragonborn-paladin.png" alt="" />
+          </div>
+          <div className="relative z-10 p-8 sm:p-12 lg:p-16">
+            <div className="mb-8 flex gap-1 text-[#e9b949]" aria-label="5 из 5 звёзд">★★★★★</div>
+            <blockquote className="font-display text-2xl font-semibold leading-snug sm:text-4xl">
+              «Мастерская поймала характер моего паладина с первого эскиза. На столе он выглядит так, будто только что вышел из нашей кампании».
+            </blockquote>
+            <div className="mt-8 flex items-center gap-4">
+              <div className="avatar">АК</div>
+              <div>
+                <strong className="block text-sm">Алексей Ковалёв</strong>
+                <span className="text-xs text-white/40">Мастер игры, кампания «Пепел Севера»</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-shell pt-0">
+        <div className="grid gap-12 lg:grid-cols-[.85fr_1.15fr]">
+          <div>
+            <p className="section-kicker">Свиток знаний</p>
+            <h2 className="section-title">Частые <span>вопросы</span></h2>
+            <p className="mt-5 max-w-sm text-sm leading-6 text-white/45">Не нашли ответ? Напишите мастеру — поможем оценить даже самую необычную задумку.</p>
+          </div>
+          <div className="border-t border-white/10">
+            {faqs.map(([question, answer], index) => (
+              <div key={question} className="faq-item">
+                <button onClick={() => setOpenFaq(openFaq === index ? -1 : index)} aria-expanded={openFaq === index}>
+                  <span>{question}</span>
+                  <span className={openFaq === index ? "rotate-45" : ""}>+</span>
+                </button>
+                {openFaq === index && <p>{answer}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 pb-6 lg:px-8">
+        <div className="cta-panel mx-auto max-w-7xl">
+          <div>
+            <p className="section-kicker !text-[#171910]/55">Ваша очередь бросать кубик</p>
+            <h2>Создадим героя,<br />которого запомнят</h2>
+          </div>
+          <a className="cta-button" href="#catalog">Начать создание <Arrow diagonal /></a>
+        </div>
+      </section>
+
+      <footer className="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+        <div className="flex flex-col justify-between gap-10 border-b border-white/10 pb-12 md:flex-row">
+          <div>
+            <a href="#" className="flex items-center gap-3"><span className="brand-mark">W</span><span className="font-display text-sm font-bold tracking-[.18em]">КУЗНЯ МИРОВ</span></a>
+            <p className="mt-4 max-w-xs text-xs leading-5 text-white/35">Миниатюры для настольных ролевых игр, созданные с вниманием к каждой детали.</p>
+          </div>
+          <div className="grid grid-cols-2 gap-12 text-xs sm:grid-cols-3">
+            <div><strong>Мастерская</strong><a href="#services">Услуги</a><a href="#process">Процесс</a></div>
+            <div><strong>Помощь</strong><a href="#catalog">Каталог</a><a href="#about">Отзывы</a></div>
+            <div><strong>Связаться</strong><a href="mailto:forge@example.com">Почта</a><a href="#catalog">Заказать</a></div>
+          </div>
+        </div>
+        <div className="flex flex-wrap justify-between gap-3 pt-6 text-[10px] uppercase tracking-[.12em] text-white/25">
+          <span>© 2025 Кузня миров</span>
+          <span>Создано для великих приключений</span>
+        </div>
+      </footer>
+    </main>
+  )
 }
+
+export default App
