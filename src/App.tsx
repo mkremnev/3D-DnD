@@ -60,7 +60,6 @@ const faqs = [
 
 function App() {
   const [filter, setFilter] = useState("Все")
-  const [cart, setCart] = useState(0)
   const [openFaq, setOpenFaq] = useState(0)
 
   const filteredProducts = filter === "Все" ? products : products.filter((product) => product.type === filter)
@@ -79,10 +78,15 @@ function App() {
             <a className="nav-link" href="#process">Как это работает</a>
             <a className="nav-link" href="#about">О мастерской</a>
           </div>
-          <button onClick={() => document.querySelector("#catalog")?.scrollIntoView({ behavior: "smooth" })} className="cart-button">
-            <span>Корзина</span>
-            <span className="cart-count">{cart}</span>
-          </button>
+          <div className="header-contacts">
+            <a href="https://t.me/your_fantasies" target="_blank" rel="noreferrer" aria-label="Написать в Telegram" title="Telegram">
+              <img src="/assets/telegram.svg" alt="" />
+            </a>
+            <a href="https://max.ru/your_fantasies" target="_blank" rel="noreferrer" aria-label="Написать в MAX" title="MAX">
+              <img src="/assets/max.svg" alt="" />
+            </a>
+            <a className="phone-link" href="tel:+79111111111">+7 911 111 11 11</a>
+          </div>
         </div>
       </nav>
 
@@ -195,9 +199,9 @@ function App() {
                   </div>
                   <strong className="whitespace-nowrap text-[#e9b949]">{product.price}</strong>
                 </div>
-                <button onClick={() => setCart((count) => count + 1)} className="add-button">
-                  Добавить в отряд <span>+</span>
-                </button>
+                <a href="https://t.me/your_fantasies" target="_blank" rel="noreferrer" className="add-button">
+                  Заказать фигурку <Arrow diagonal />
+                </a>
               </div>
             </article>
           ))}
@@ -286,7 +290,7 @@ function App() {
           <div className="grid grid-cols-2 gap-12 text-xs sm:grid-cols-3">
             <div><strong>Мастерская</strong><a href="#services">Услуги</a><a href="#process">Процесс</a></div>
             <div><strong>Помощь</strong><a href="#catalog">Каталог</a><a href="#about">Отзывы</a></div>
-            <div><strong>Связаться</strong><a href="mailto:forge@example.com">Почта</a><a href="#catalog">Заказать</a></div>
+            <div><strong>Связаться</strong><a href="tel:+79111111111">+7 911 111 11 11</a><a href="https://t.me/your_fantasies" target="_blank" rel="noreferrer">Telegram</a><a href="https://max.ru/your_fantasies" target="_blank" rel="noreferrer">MAX</a></div>
           </div>
         </div>
         <div className="flex flex-wrap justify-between gap-3 pt-6 text-[10px] uppercase tracking-[.12em] text-white/25">
