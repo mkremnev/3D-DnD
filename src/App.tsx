@@ -69,9 +69,9 @@ function App() {
     <main className="min-h-screen overflow-hidden bg-[#070908] text-[#f2eee4]">
       <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#070908]/80 backdrop-blur-xl">
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 lg:px-8">
-          <a href="#" className="flex items-center gap-3" aria-label="Кузня миров — на главную">
+          <a href="#" className="flex items-center gap-3" aria-label="Твои фантазии — на главную">
             <span className="brand-mark">W</span>
-            <span className="font-display text-sm font-bold tracking-[0.18em]">КУЗНЯ МИРОВ</span>
+            <span className="font-display text-sm font-bold tracking-[0.18em]">ТВОИ ФАНТАЗИИ</span>
           </a>
           <div className="hidden items-center gap-8 text-xs font-semibold tracking-wide text-white/65 md:flex">
             <a className="nav-link" href="#services">Услуги</a>
@@ -280,7 +280,7 @@ function App() {
       <footer className="mx-auto max-w-7xl px-5 py-12 lg:px-8">
         <div className="flex flex-col justify-between gap-10 border-b border-white/10 pb-12 md:flex-row">
           <div>
-            <a href="#" className="flex items-center gap-3"><span className="brand-mark">W</span><span className="font-display text-sm font-bold tracking-[.18em]">КУЗНЯ МИРОВ</span></a>
+            <a href="#" className="flex items-center gap-3"><span className="brand-mark">W</span><span className="font-display text-sm font-bold tracking-[.18em]">ТВОИ ФАНТАЗИИ</span></a>
             <p className="mt-4 max-w-xs text-xs leading-5 text-white/35">Миниатюры для настольных ролевых игр, созданные с вниманием к каждой детали.</p>
           </div>
           <div className="grid grid-cols-2 gap-12 text-xs sm:grid-cols-3">
@@ -290,7 +290,7 @@ function App() {
           </div>
         </div>
         <div className="flex flex-wrap justify-between gap-3 pt-6 text-[10px] uppercase tracking-[.12em] text-white/25">
-          <span>© 2025 Кузня миров</span>
+          <span>© 2025 Твои фантазии</span>
           <span>Создано для великих приключений</span>
         </div>
       </footer>
