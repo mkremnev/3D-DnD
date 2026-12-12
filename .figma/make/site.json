@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Заказывает 3D-печать фэнтезийных миниатюр для Dungeons & Dragons и помогает игрокам подобрать фигурки для своих приключений.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
