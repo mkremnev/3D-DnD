@@ -80,10 +80,10 @@ function App() {
           </div>
           <div className="header-contacts">
             <a href="https://t.me/your_fantasies" target="_blank" rel="noreferrer" aria-label="Написать в Telegram" title="Telegram">
-              <img src="/assets/telegram.svg" alt="" />
+              <img src={`${import.meta.env.BASE_URL}assets/telegram.svg`} alt="" />
             </a>
             <a href="https://max.ru/your_fantasies" target="_blank" rel="noreferrer" aria-label="Написать в MAX" title="MAX">
-              <img src="/assets/max.svg" alt="" />
+              <img src={`${import.meta.env.BASE_URL}assets/max.svg`} alt="" />
             </a>
             <a className="phone-link" href="tel:+79111111111">+7 911 111 11 11</a>
           </div>
@@ -126,7 +126,7 @@ function App() {
             <span className="floating-rune left-2 top-32">ᚱ</span>
             <span className="floating-rune right-3 top-48">ᛉ</span>
             <img
-              src="/assets/dragonborn-paladin.png"
+              src={`${import.meta.env.BASE_URL}assets/dragonborn-paladin.png`}
               alt="Миниатюра драконорождённого паладина"
               className="absolute inset-0 h-full w-full object-cover object-center [mask-image:linear-gradient(to_bottom,black_78%,transparent_98%)]"
             />
@@ -189,7 +189,7 @@ function App() {
               <div className="product-image">
                 <span className="product-tag">{product.type}</span>
                 <span className="product-index">0{index + 1}</span>
-                <img src="/assets/dragonborn-paladin.png" alt={product.name} style={{ objectPosition: product.position }} />
+                <img src={`${import.meta.env.BASE_URL}assets/dragonborn-paladin.png`} alt={product.name} style={{ objectPosition: product.position }} />
               </div>
               <div className="p-5">
                 <div className="flex items-start justify-between gap-4">
@@ -232,7 +232,7 @@ function App() {
       <section id="about" className="section-shell pt-0">
         <div className="quote-panel">
           <div className="quote-image">
-            <img src="/assets/dragonborn-paladin.png" alt="" />
+            <img src={`${import.meta.env.BASE_URL}assets/dragonborn-paladin.png`} alt="" />
           </div>
           <div className="relative z-10 p-8 sm:p-12 lg:p-16">
             <div className="mb-8 flex gap-1 text-[#e9b949]" aria-label="5 из 5 звёзд">★★★★★</div>
