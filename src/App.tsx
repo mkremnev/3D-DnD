@@ -39,6 +39,104 @@ const services = [
   },
 ]
 
+const modeling = "Разработка 3D-макета миниатюры по картинке или описанию."
+const painting = "Покраска миниатюры и художественная покраска подставки."
+
+const packages = [
+  {
+    title: "Под ключ",
+    label: "Полный цикл",
+    featured: true,
+    steps: [modeling, "3D-печать миниатюры.", painting],
+    prices: ["8 000 ₽", "от 9 000 ₽"],
+  },
+  {
+    title: "Печать + покрас",
+    label: "Есть 3D-макет",
+    featured: false,
+    steps: ["Проверка вашего 3D-макета, мелкие правки и ручная корректировка при необходимости.", "3D-печать миниатюры.", painting],
+    prices: ["6 000 ₽", "от 7 000 ₽"],
+  },
+  {
+    title: "Макет + печать",
+    label: "Без покраски",
+    featured: false,
+    steps: [modeling, "3D-печать миниатюры."],
+    prices: ["5 000 ₽", "от 6 000 ₽"],
+  },
+]
+
+const individualServices = [
+  { title: "Печать миниатюры", text: "Без моделирования и покраски. Цена для стандартного размера 30–40 мм.", price: "от 1 500 ₽" },
+  { title: "Художественный покрас", text: "Реалистичная покраска с проработкой мельчайших деталей и декоративным оформлением подставки. Стоимость обсуждается индивидуально и зависит от размера, сложности и ваших пожеланий.", price: "от 6 000 ₽" },
+]
+
+const packageContact = (title: string) =>
+  `https://t.me/your_fantasies?text=${encodeURIComponent(`Здравствуйте! Хочу обсудить: «${title}».`)}`
+
+function PackagesSection() {
+  return (
+    <section id="packages" aria-labelledby="packages-title" className="relative scroll-mt-18 overflow-hidden border-y border-[#e9b949]/30 bg-[#11130e]">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,#41321a_0%,transparent_62%),radial-gradient(ellipse_at_bottom_right,#193331_0%,transparent_63%)]" />
+      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:py-24 lg:px-8">
+        <header className="relative isolate mb-10 overflow-hidden border-b border-[#e9b949]/30 pb-9 sm:mb-12">
+          <svg aria-hidden="true" viewBox="0 0 240 240" className="pointer-events-none absolute -top-8 right-0 -z-10 w-36 text-[#e9b949]/25 sm:w-60" fill="none" stroke="currentColor">
+            <circle cx="120" cy="120" r="106" strokeDasharray="2 6" />
+            <circle cx="120" cy="120" r="94" />
+            <path d="m120 26 82 47v94l-82 47-82-47V73zm0 0 52 137H68zm-82 47h164l-82 141zm0 94 82-47 82 47m-82-141v94" />
+          </svg>
+          <p className="mb-4 flex items-center gap-3 text-sm font-bold uppercase tracking-[.18em] text-[#f4cc70]"><span aria-hidden="true">✦</span> Миниатюры на заказ</p>
+          <h2 id="packages-title" className="font-display text-[clamp(2.8rem,8vw,6rem)] leading-none font-black tracking-tight text-[#f6d583] uppercase">Пакеты</h2>
+          <p className="mt-5 max-w-xl text-base leading-7 text-[#ded9cb]">От 3D-макета по вашему описанию до расписанной фигурки — выберите, какие этапы поручить мастерской.</p>
+        </header>
+
+        <div className="grid gap-5 lg:grid-cols-3">
+          {packages.map((item) => (
+            <article key={item.title} className={`flex min-w-0 flex-col rounded-xl border p-5 sm:p-7 ${item.featured ? "border-[#e9b949] bg-linear-to-b from-[#352a16] to-[#17150e] shadow-[0_0_36px_#e9b94926] ring-1 ring-[#e9b949]/30" : "border-[#e9b949]/25 bg-[#101410]"}`}>
+              <p className={`mb-4 w-fit rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-wider ${item.featured ? "bg-[#e9b949] text-[#20180c]" : "border border-[#e9b949]/30 text-[#f0cb77]"}`}>{item.label}</p>
+              <h3 className="font-display text-2xl font-bold text-[#faf1dd]">{item.title}</h3>
+              <ol className="mt-6 mb-7 grid gap-3 text-sm leading-6 text-[#ded9cb]">
+                {item.steps.map((step, index) => (
+                  <li key={step} className="flex items-start gap-3">
+                    <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full border border-[#e9b949]/40 text-xs font-bold text-[#f0cb77]">{index + 1}</span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+              <dl className="mt-auto divide-y divide-[#e9b949]/20 border-y border-[#e9b949]/20">
+                {item.prices.map((price, index) => (
+                  <div key={price} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-3">
+                    <dt className="text-sm text-[#ded9cb]">{index === 0 ? "25–50 мм" : "Более 55 мм"}</dt>
+                    <dd className="text-xl font-extrabold whitespace-nowrap text-[#f6d583]">{price}</dd>
+                  </div>
+                ))}
+              </dl>
+              <a href={packageContact(item.title)} target="_blank" rel="noreferrer" aria-label={`Обсудить пакет «${item.title}» в Telegram`} className={`mt-5 flex min-h-12 items-center justify-between gap-3 rounded-md border border-[#e9b949] px-4 text-sm font-bold transition-colors ${item.featured ? "bg-[#e9b949] text-[#17140c] hover:bg-[#f6d583]" : "text-[#f6d583] hover:bg-[#e9b949] hover:text-[#17140c]"}`}>
+                Обсудить пакет <Arrow diagonal />
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-10 rounded-xl border border-[#85c9bd]/25 bg-[#0d1715] p-5 sm:p-7">
+          <h3 className="font-display text-xl font-bold text-[#f2eee4]">Отдельные услуги</h3>
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            {individualServices.map((service) => (
+              <article key={service.title} className="rounded-lg border border-[#85c9bd]/20 bg-[#101c19] p-4 sm:p-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h4 className="text-base font-bold text-[#f2eee4]">{service.title}</h4>
+                  <p className="text-base font-bold whitespace-nowrap text-[#9fe4d5]">{service.price}</p>
+                </div>
+                <p className="mt-2 text-sm leading-6 text-[#d2ded8]">{service.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 const products = [
   { name: "Драконорождённый паладин", type: "Герои", size: "32 мм", price: "2 490 ₽", position: "50% 44%" },
   { name: "Страж обсидиановых врат", type: "Монстры", size: "54 мм", price: "3 790 ₽", position: "50% 28%" },
@@ -72,8 +170,9 @@ function App() {
             <span className="brand-mark">W</span>
             <span className="font-display text-sm font-bold tracking-[0.18em]">ТВОИ ФАНТАЗИИ</span>
           </a>
-          <div className="hidden items-center gap-8 text-xs font-semibold tracking-wide text-white/65 md:flex">
+          <div className="hidden items-center gap-5 text-xs font-semibold tracking-wide text-white/65 md:flex lg:gap-8">
             <a className="nav-link" href="#services">Услуги</a>
+            <a className="nav-link inline-flex min-h-11 items-center text-sm font-bold text-[#f6d583]" href="#packages">Пакеты</a>
             <a className="nav-link" href="#catalog">Каталог</a>
             <a className="nav-link" href="#process">Как это работает</a>
             <a className="nav-link" href="#about">О мастерской</a>
@@ -109,8 +208,8 @@ function App() {
               <a href="#catalog" className="button-primary">
                 Выбрать миниатюру <Arrow />
               </a>
-              <a href="#services" className="button-ghost">
-                Рассчитать свою <Arrow diagonal />
+              <a href="#packages" className="button-ghost">
+                Смотреть пакеты <Arrow diagonal />
               </a>
             </div>
             <div className="mt-14 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/10 pt-6 text-[11px] uppercase tracking-[.17em] text-white/40">
@@ -168,6 +267,8 @@ function App() {
           ))}
         </div>
       </section>
+
+      <PackagesSection />
 
       <section id="catalog" className="section-shell border-y border-white/8 bg-[#0b0e0c]">
         <div className="flex flex-wrap items-end justify-between gap-8">
@@ -277,7 +378,7 @@ function App() {
             <p className="section-kicker !text-[#171910]/55">Ваша очередь бросать кубик</p>
             <h2>Создадим героя,<br />которого запомнят</h2>
           </div>
-          <a className="cta-button" href="#catalog">Начать создание <Arrow diagonal /></a>
+          <a className="cta-button" href="#packages">Начать создание <Arrow diagonal /></a>
         </div>
       </section>
 
