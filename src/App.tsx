@@ -1,4 +1,7 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { Fancybox } from "@fancyapps/ui/dist/fancybox/"
+import { en_EN } from "@fancyapps/ui/dist/fancybox/l10n/en_EN.js"
+import "@fancyapps/ui/dist/fancybox/fancybox.css"
 
 const Arrow = ({ diagonal = false }: { diagonal?: boolean }) => (
   <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 fill-none stroke-current stroke-2">
@@ -119,7 +122,12 @@ function PackagesSection() {
         </div>
 
         <div className="mt-10 rounded-xl border border-[#85c9bd]/25 bg-[#0d1715] p-5 sm:p-7">
-          <h3 className="font-display text-xl font-bold text-[#f2eee4]">Отдельные услуги</h3>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h3 className="font-display text-xl font-bold text-[#f2eee4]">Отдельные услуги</h3>
+            <a href="#gallery" className="inline-flex min-h-11 items-center gap-3 rounded-md border border-[#85c9bd]/55 px-4 text-sm font-bold text-[#9fe4d5] transition-colors hover:bg-[#9fe4d5] hover:text-[#0d1715]">
+              Смотреть галерею <Arrow diagonal />
+            </a>
+          </div>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             {individualServices.map((service) => (
               <article key={service.title} className="rounded-lg border border-[#85c9bd]/20 bg-[#101c19] p-4 sm:p-5">
@@ -149,6 +157,90 @@ const steps = [
   ["03", "Подтвердите заказ", "Покажем цифровой превью и согласуем все детали до печати."],
   ["04", "Начните приключение", "Бережно упакуем и отправим фигурку в любую точку России."],
 ]
+
+const gallery = [
+  { title: "Драконорождённый паладин", detail: "Печать без покраски", file: "dragonborn-paladin.png", aspect: "aspect-[4/5]" },
+  { title: "Лесной следопыт", detail: "Художественный покрас", file: "gallery/ranger.webp", aspect: "aspect-square" },
+  { title: "Пепельный дракон", detail: "Художественный покрас", file: "gallery/dragon.webp", aspect: "aspect-[5/4]" },
+  { title: "Хранитель склепа", detail: "Художественный покрас", file: "gallery/necromancer.webp", aspect: "aspect-[5/6]" },
+  { title: "Страж подгорья", detail: "Оформление подставки", file: "gallery/dwarf.webp", aspect: "aspect-[5/6]" },
+  { title: "Доспех паладина", detail: "Детализация печати", file: "gallery/armor.webp", aspect: "aspect-[5/4]" },
+]
+
+function GalleryCard({ item }: { item: (typeof gallery)[number] }) {
+  const [failed, setFailed] = useState(false)
+  const src = `${import.meta.env.BASE_URL}assets/${item.file}`
+
+  return (
+    <li className="mb-4 break-inside-avoid sm:mb-5">
+      <a href={src} data-fancybox="miniatures" data-caption={`${item.title} · ${item.detail}`} aria-label={`Увеличить фото: ${item.title}`} className={`group relative block overflow-hidden rounded-xl border border-[#e9b949]/25 bg-[#101815] transition-colors hover:border-[#e9b949] ${item.aspect}`}>
+        {failed ? (
+          <span className="absolute inset-x-4 top-1/3 text-center text-sm text-[#ded9cb]">Изображение недоступно</span>
+        ) : (
+          <img src={src} alt={item.title} loading="lazy" decoding="async" onError={() => setFailed(true)} className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        )}
+        <span aria-hidden="true" className="absolute top-3 right-3 grid size-11 place-items-center rounded-full border border-[#e9b949]/55 bg-[#101410] text-[#f6d583] transition-colors group-hover:bg-[#e9b949] group-hover:text-[#17140c]"><Arrow diagonal /></span>
+        <span className="absolute inset-x-0 bottom-0 bg-[#080d0b]/95 px-4 py-3">
+          <span className="block font-display text-base font-bold text-[#f2eee4]">{item.title}</span>
+          <span className="mt-1 block text-sm text-[#9fe4d5]">{item.detail}</span>
+        </span>
+      </a>
+    </li>
+  )
+}
+
+function GallerySection() {
+  const root = useRef<HTMLUListElement>(null)
+
+  useEffect(() => {
+    const container = root.current
+    if (!container) return
+    const selector = '[data-fancybox="miniatures"]'
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    Fancybox.bind(container, selector, {
+      zoomEffect: !reducedMotion,
+      ...(reducedMotion && { fadeEffect: false, showClass: false, hideClass: false }),
+      mainStyle: {
+        "--f-arrow-width": "44px",
+        "--f-arrow-height": "44px",
+        "--f-arrow-color": "#f6d583",
+        "--f-button-color": "#f6d583",
+        "--f-button-width": "44px",
+        "--f-button-height": "44px",
+        "--f-button-outline-color": "#e9b949",
+      },
+      l10n: {
+        ...en_EN,
+        CLOSE: "Закрыть",
+        NEXT: "Следующее фото",
+        PREV: "Предыдущее фото",
+        MODAL: "Чтобы закрыть галерею, нажмите Esc",
+        IMAGE_ERROR: "Не удалось загрузить изображение",
+        TOGGLE_THUMBS: "Показать или скрыть миниатюры",
+        TOGGLE_ZOOM: "Изменить масштаб",
+      },
+    })
+    return () => Fancybox.unbind(container, selector)
+  }, [])
+
+  return (
+    <section id="gallery" aria-labelledby="gallery-title" className="scroll-mt-18 border-y border-[#e9b949]/20 bg-[#0b100e] bg-[radial-gradient(ellipse_at_top_right,#1b312a_0%,transparent_52%),radial-gradient(ellipse_at_bottom_left,#2d2113_0%,transparent_48%)]">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:py-24 lg:px-8">
+        <header className="mb-9 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 border-b border-[#e9b949]/25 pb-7">
+          <div>
+            <p className="mb-3 text-sm font-bold tracking-[.18em] text-[#f4cc70] uppercase"><span aria-hidden="true">✦</span> Витрина мастерской</p>
+            <h2 id="gallery-title" className="font-display text-[clamp(2.5rem,6vw,4.6rem)] leading-none font-black tracking-tight text-[#f2eee4] uppercase">Галерея <span className="text-[#f6d583]">миниатюр</span></h2>
+          </div>
+          <p className="max-w-sm text-sm leading-6 text-[#ded9cb]">Рассмотрите фактуру печати, детали покраски и оформление подставок. Нажмите на фото, чтобы его увеличить.</p>
+        </header>
+        <ul ref={root} aria-label="Примеры миниатюр" className="gap-4 sm:columns-2 sm:gap-5 lg:columns-3">
+          {gallery.map((item) => <GalleryCard key={item.file} item={item} />)}
+        </ul>
+      </div>
+    </section>
+  )
+}
 
 const faqs = [
   ["Какой формат файла нужен?", "Лучше всего STL или OBJ. Если модель требует подготовки, наш мастер исправит геометрию и расставит поддержки перед печатью."],
@@ -330,7 +422,9 @@ function App() {
         </div>
       </section>
 
-      <section id="about" className="section-shell pt-0">
+      <GallerySection />
+
+      <section id="about" className="section-shell">
         <div className="quote-panel">
           <div className="quote-image">
             <img src={`${import.meta.env.BASE_URL}assets/dragonborn-paladin.png`} alt="" />
